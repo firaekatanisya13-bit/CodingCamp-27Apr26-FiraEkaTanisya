@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="Css/mini_project_css.css">
+
+</head>
+
+<body class="bg-gradient-to-br from-indigo-900 via-slate-900 to-black min-h-screen text-white">
+
+    <div class="flex">
+
+        <!-- SIDEBAR -->
+        <aside class="w-64 bg-white/10 backdrop-blur-md p-5 hidden md:block">
+            <h1 class="text-xl font-bold mb-6">💰 Finance App</h1>
+
+            <button onclick="toggleTheme()" 
+                class="w-full bg-indigo-500 hover:bg-indigo-600 p-2 rounded-lg mb-4 flex items-center justify-center gap-2">
+                <span id="theme_icon">☀️</span>
+                <span id="theme_label">Light</span>
+            </button>
+
+            <button onclick="showAddCategory()" 
+                class="w-full bg-emerald-500 hover:bg-emerald-600 p-2 rounded-lg">
+                + New Category
+            </button>
+
+            <div id="new_category_form"></div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 p-6">
+
+            <!-- HEADER -->
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">Dashboard</h2>
+                <p class="text-sm opacity-70">Expense & Budget Visualizer</p>
+            </div>
+
+            <!-- BALANCE CARD -->
+            <div class="bg-white/10 backdrop-blur-md p-6 rounded-xl shadow-lg text-center mb-6">
+                <p class="text-sm opacity-70">TOTAL BALANCE</p>
+                <h1 id="total_balance" class="text-4xl font-bold mt-2"></h1>
+            </div>
+
+            <!-- FORM + CHART -->
+            <div class="grid md:grid-cols-2 gap-6">
+
+                <!-- FORM -->
+                <div class="bg-white/10 backdrop-blur-md p-6 rounded-xl shadow-lg">
+                    <h3 class="font-bold text-lg mb-4">Add Transaction</h3>
+
+                    <form id="transaction_form" class="space-y-4">
+
+                        <input id="item_name_txt" 
+                            class="w-full p-3 rounded-lg bg-white/20 placeholder-white/70 focus:outline-none"
+                            placeholder="Item name" required>
+
+                        <input id="amount_txt" type="number" 
+                            class="w-full p-3 rounded-lg bg-white/20 placeholder-white/70 focus:outline-none"
+                            placeholder="Amount" required>
+
+                        <select id="category_select" 
+                            class="w-full p-3 rounded-lg bg-white/20 text-white focus:outline-none">
+                        </select>
+
+                        <button type="submit"
+                            class="w-full bg-emerald-500 hover:bg-emerald-600 p-3 rounded-lg font-bold">
+                            Add Transaction
+                        </button>
+                    </form>
+                </div>
+
+                <!-- CHART -->
+                <div class="bg-white/10 backdrop-blur-md p-6 rounded-xl shadow-lg">
+                    <h3 class="font-bold text-lg mb-4">Spending Chart</h3>
+                    <canvas id="myChart"></canvas>
+                </div>
+
+            </div>
+
+            <!-- TABLE -->
+            <div class="bg-white/10 backdrop-blur-md p-6 rounded-xl shadow-lg mt-6">
+
+                <div class="flex justify-between mb-4">
+                    <h3 class="font-bold text-lg">Transactions</h3>
+
+                    <select id="sort_category" onchange="renderData()" 
+                        class="bg-white/20 p-2 rounded-lg text-white">
+                        <option value="all">All</option>
+                    </select>
+                </div>
+
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-white/20 text-sm opacity-70">
+                            <th class="p-2">Item</th>
+                            <th class="p-2 text-right">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transaction_body" class="text-sm">
+                    </tbody>
+                </table>
+
+            </div>
+
+        </main>
+    </div>
+
+<script src="Js/mini_project.js"></script>
+
+</body>
+</html>
